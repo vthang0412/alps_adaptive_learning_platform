@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+httpx
+pytest
+pandas
+numpy
+scikit-learn
+xgboost
+mlflow-skinny

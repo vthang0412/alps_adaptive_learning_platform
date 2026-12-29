@@ -1,0 +1,52 @@
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+npm-debug.log*
+
+# Java / Gradle / Backend
+.gradle/
+backend/build/
+backend/.gradle/
+backend/out/
+*.class
+*.log
+
+# Python / AI Service
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+ai-service/.venv/
+
+# Môi trường & bí mật
+.env
+.env.local
+.env.*.local
+!.env.example
+!*/.env.example
+*.pem
+*.key
+
+# Dữ liệu & artifacts MLOps
+dataset/raw/*
+!dataset/raw/README.md
+dataset/processed/*
+!dataset/processed/README.md
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+*.onnx
+*.xgb
+*.model
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

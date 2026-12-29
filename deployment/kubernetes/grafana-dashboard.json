@@ -1,0 +1,95 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "ALPS System Monitoring",
+    "tags": ["alps", "monitoring"],
+    "timezone": "browser",
+    "schemaVersion": 30,
+    "version": 1,
+    "refresh": "30s",
+    "icon": "alert",
+    "schemaVersion": 38,
+    "notation": {
+      "name": "ALPS Monitoring",
+      "author": "ALPS Team",
+      "url": ""
+    },
+    "panels": [
+      {
+        "type": "stat",
+        "title": "Container Uptime",
+        "datasource": "Prometheus",
+        "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "up{service=~'alps-.*'}",
+            "legendFormat": "{{service}}",
+            "interval": ""
+          }
+        ]
+      },
+      {
+        "type": "stat",
+        "title": "HTTP Requests Rate",
+        "datasource": "Prometheus",
+        "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[5m])",
+            "legendFormat": "{{job}}",
+            "interval": ""
+          }
+        ]
+      },
+      {
+        "type": "stat",
+        "title": "Error Rate",
+        "datasource": "Prometheus",
+        "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{status=~'5..'}[5m])",
+            "legendFormat": "5xx errors",
+            "interval": ""
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "CPU Usage",
+        "datasource": "Prometheus",
+        "gridPos": {"x": 0, "y": 5, "w": 12, "h": 6},
+        "targets": [
+          {
+            "expr": "avg by (cpu) (container_cpu_usage_seconds_total{namespace!=''})",
+            "legendFormat": "{{container_name}}",
+            "interval": ""
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Memory Usage",
+        "datasource": "Prometheus",
+        "gridPos": {"x": 12, "y": 5, "w": 12, "h": 6},
+        "targets": [
+          {
+            "expr": "avg by (container) (container_memory_usage_bytes{namespace!=''})",
+            "legendFormat": "{{container_name}}",
+            "interval": ""
+          }
+        ]
+      }
+    ],
+    "dataSources": {
+      "datasource": {
+        "type": "prometheus",
+        "url": "http://prometheus:9090",
+        "access": "proxy",
+        "isDefault": true,
+        "version": 1
+      }
+    }
+  },
+  "overwrite": false
+}

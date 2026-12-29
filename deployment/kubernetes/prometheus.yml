@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files:
+  - "alerts.yml"
+
+scrape_configs:
+  - job_name: 'alps-backend'
+    static_configs:
+      - targets: ['alps-backend:8080']
+    metrics_path: /actuator/prometheus
+    relabel_configs:
+      - source_labels: [__address__]
+        target_format: $1:$2
+        regex: (.+):(\d+)
+        replacement: $1:8080
+
+  - job_name: 'alps-ai-service'
+    static_configs:
+      - targets: ['alps-ai-service:8000']
+    metrics_path: /health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_format: $1:$2
+        regex: (.+):(\d+)
+        replacement: $1:8000
+
+  - job_name: 'alps-rag-service'
+    static_configs:
+      - targets: ['alps-rag-service:8001']
+    metrics_path: /health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_format: $1:$2
+        regex: (.+):(\d+)
+        replacement: $1:8001
+
+  - job_name: 'alps-qdrant'
+    static_configs:
+      - targets: ['alps-qdrant:6333']
+    metrics_path: /metrics
+    relabel_configs:
+      - source_labels: [__address__]
+        target_format: $1:$2
+        regex: (.+):(\d+)
+        replacement: $1:6333

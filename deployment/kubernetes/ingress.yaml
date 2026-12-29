@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: alps-ingress
+  labels:
+    app: alps
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # Các annotation bổ sung cho TLS có thể thêm sau
+spec:
+  rules:
+    - host: alps.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: alps-frontend
+                port:
+                  number: 5173
+          - path: /api/v1
+            pathType: Prefix
+            backend:
+              service:
+                name: alps-backend
+                port:
+                  number: 8080
+          - path: /ai
+            pathType: Prefix
+            backend:
+              service:
+                name: alps-ai-service
+                port:
+                  number: 8000

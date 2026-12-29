@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alps-ml-service
+  labels:
+    app: alps-ml-service
+    component: ml-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alps-ml-service
+  template:
+    metadata:
+      labels:
+        app: alps-ml-service
+        component: ml-service
+    spec:
+      containers:
+        - name: ml-service
+          image: alps-ai-service:latest
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "docker"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          imagePullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alps-ml-service
+  labels:
+    app: alps-ml-service
+    component: ml-service
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: alps-ml-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alps-rag-service
+  labels:
+    app: alps-rag-service
+    component: rag-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alps-rag-service
+  template:
+    metadata:
+      labels:
+        app: alps-rag-service
+        component: rag-service
+    spec:
+      containers:
+        - name: rag-service
+          image: alps-rag-service:latest
+          ports:
+            - containerPort: 8001
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "docker"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          imagePullPolicy: IfNotPresent
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alps-rag-service
+  labels:
+    app: alps-rag-service
+    component: rag-service
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8001
+      targetPort: 8001
+  selector:
+    app: alps-rag-service
