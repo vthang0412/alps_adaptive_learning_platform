@@ -119,6 +119,21 @@ public class AccessControlService {
     }
 
     @Transactional(readOnly = true)
+    public void assertCanUpdateStudentGoal(Long studentId) {
+        CustomUserDetails user = getCurrentUser();
+        if (user.getRoleName() == RoleName.ADMIN) {
+            return;
+        }
+        if (user.getRoleName() == RoleName.STUDENT) {
+            Long ownStudentId = requireCurrentStudentId();
+            if (ownStudentId.equals(studentId)) {
+                return;
+            }
+        }
+        throw new ForbiddenAccessException("Chỉ sinh viên sở hữu mục tiêu hoặc quản trị viên mới được cập nhật trạng thái mục tiêu");
+    }
+
+    @Transactional(readOnly = true)
     public Long resolveTargetAdvisorId(Long requestedAdvisorId) {
         CustomUserDetails user = getCurrentUser();
         if (user.getRoleName() == RoleName.ADMIN) {
