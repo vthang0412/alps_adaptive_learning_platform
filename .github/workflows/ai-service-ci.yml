@@ -3,8 +3,12 @@ name: AI Service CI
 on:
   push:
     branches: [ main, develop ]
+    paths:
+      - 'ai-service/**'
   pull_request:
     branches: [ main, develop ]
+    paths:
+      - 'ai-service/**'
 
 jobs:
   build-and-test:
