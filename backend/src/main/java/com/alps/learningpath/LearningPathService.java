@@ -23,7 +23,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class LearningPathService {
@@ -36,6 +38,8 @@ public class LearningPathService {
     private final StudentPerformanceService studentPerformanceService;
     private final AiServiceClient aiServiceClient;
     private final AccessControlService accessControlService;
+    private final TransactionTemplate writeTx;
+    private final TransactionTemplate readTx;
 
     public LearningPathService(
             LearningPathRepository learningPathRepository,
@@ -45,7 +49,8 @@ public class LearningPathService {
             StudentFeatureAggregator featureAggregator,
             StudentPerformanceService studentPerformanceService,
             AiServiceClient aiServiceClient,
-            AccessControlService accessControlService
+            AccessControlService accessControlService,
+            PlatformTransactionManager transactionManager
     ) {
         this.learningPathRepository = learningPathRepository;
         this.learningGoalRepository = learningGoalRepository;
@@ -55,6 +60,9 @@ public class LearningPathService {
         this.studentPerformanceService = studentPerformanceService;
         this.aiServiceClient = aiServiceClient;
         this.accessControlService = accessControlService;
+        this.writeTx = new TransactionTemplate(transactionManager);
+        this.readTx = new TransactionTemplate(transactionManager);
+        this.readTx.setReadOnly(true);
     }
 
     @Transactional(readOnly = true)
@@ -80,15 +88,16 @@ public class LearningPathService {
 
         LearningPath path = new LearningPath();
         path.setStudent(student);
-        path.setTitle(req.title().trim());
+        path.setTitle(truncate(req.title().trim(), 255));
         path.setDescription(req.description());
-        path.setTargetSkillOrCourse(req.targetSkillOrCourse());
+        path.setTargetSkillOrCourse(truncate(req.targetSkillOrCourse(), 200));
         path.setRecommendedActivity(req.recommendedActivity());
         path.setRecommendationReason(req.recommendationReason());
         path.setPriority(req.priority() != null ? req.priority() : PriorityLevel.MEDIUM);
         path.setStartDate(req.startDate() != null ? req.startDate() : LocalDate.now());
         path.setEndDate(req.endDate());
         path.setStatus(PathStatus.ACTIVE);
+        path.setSource(LearningPathSource.MANUAL);
 
         if (req.goals() != null) {
             for (CreateLearningGoalRequest gReq : req.goals()) {
@@ -98,57 +107,75 @@ public class LearningPathService {
         return LearningPathResponse.from(learningPathRepository.save(path));
     }
 
-    @Transactional
+    private record RecommendContext(AiRecommendRequest aiRequest, Long latestPredictionId, RiskLevel latestRiskLevel) {}
+
     public StudentLearningPathsResponse recommendForStudent(Long studentId, int nRecommendations) {
-        accessControlService.assertCanReadStudent(studentId);
-        Student student = studentRepository.findById(studentId)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sinh viên với ID: " + studentId));
+        // Phase 1: short read-only transaction (no HTTP call while holding DB connection)
+        RecommendContext ctx = readTx.execute(status -> {
+            accessControlService.assertCanReadStudent(studentId);
+            if (!studentRepository.existsById(studentId)) {
+                throw new ResourceNotFoundException("Không tìm thấy sinh viên với ID: " + studentId);
+            }
+            AiFeaturesDto features = featureAggregator.aggregate(studentId);
+            StudentPerformanceResponse perf = studentPerformanceService.buildPerformanceUnchecked(studentId);
+            List<String> weakCourses = perf.weakCourses().stream().map(WeakCourseDto::courseCode).toList();
+            Prediction latestPred = predictionRepository
+                    .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(studentId, PredictionType.PREDICTION)
+                    .orElse(null);
 
-        AiFeaturesDto features = featureAggregator.aggregate(studentId);
-        StudentPerformanceResponse perf = studentPerformanceService.buildPerformanceUnchecked(studentId);
-        List<String> weakCourses = perf.weakCourses().stream().map(WeakCourseDto::courseCode).toList();
-        Prediction latestPred = predictionRepository
-                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(studentId, PredictionType.PREDICTION)
-                .orElse(null);
+            AiRecommendRequest aiReq = new AiRecommendRequest(
+                    studentId,
+                    Math.min(Math.max(1, nRecommendations), 20),
+                    features,
+                    latestPred != null ? latestPred.getPredictedClass() : null,
+                    latestPred != null && latestPred.getRiskLevel() != null ? latestPred.getRiskLevel().name() : null,
+                    weakCourses
+            );
+            return new RecommendContext(
+                    aiReq,
+                    latestPred != null ? latestPred.getId() : null,
+                    latestPred != null ? latestPred.getRiskLevel() : null
+            );
+        });
 
-        AiRecommendRequest aiReq = new AiRecommendRequest(
-                studentId,
-                Math.min(Math.max(1, nRecommendations), 20),
-                features,
-                latestPred != null ? latestPred.getPredictedClass() : null,
-                latestPred != null && latestPred.getRiskLevel() != null ? latestPred.getRiskLevel().name() : null,
-                weakCourses
-        );
+        // Phase 2: external HTTP call OUTSIDE any DB transaction
+        AiRecommendResult result = aiServiceClient.recommend(ctx.aiRequest());
 
-        // External call BEFORE any DB state mutation (so 503 leaves DB clean)
-        AiRecommendResult result = aiServiceClient.recommend(aiReq);
+        // Phase 3: short write transaction to archive previous AI paths and persist new ones
+        return writeTx.execute(status -> {
+            Student student = studentRepository.findById(studentId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sinh viên với ID: " + studentId));
+            Prediction latestPred = ctx.latestPredictionId() != null
+                    ? predictionRepository.findById(ctx.latestPredictionId()).orElse(null)
+                    : null;
 
-        List<LearningPath> newPaths = buildRecommendedPaths(student, latestPred, result);
-        if (newPaths.isEmpty()) {
-            throw new AiServiceUnavailableException("AI Service không trả về gợi ý lộ trình học tập hợp lệ");
-        }
+            List<LearningPath> newPaths = buildRecommendedPaths(student, latestPred, ctx.latestRiskLevel(), result);
+            if (newPaths.isEmpty()) {
+                throw new AiServiceUnavailableException("AI Service không trả về gợi ý lộ trình học tập hợp lệ");
+            }
 
-        // Archive previous ACTIVE AI-generated learning paths while keeping manual paths untouched
-        List<LearningPath> priorAiPaths = learningPathRepository.findByStudentIdAndStatusAndPredictionIsNotNull(studentId, PathStatus.ACTIVE);
-        for (LearningPath prior : priorAiPaths) {
-            prior.setStatus(PathStatus.ARCHIVED);
-            learningPathRepository.save(prior);
-        }
+            List<LearningPath> priorAiPaths = learningPathRepository.findByStudentIdAndStatusAndSource(
+                    studentId, PathStatus.ACTIVE, LearningPathSource.AI_RECOMMENDED);
+            for (LearningPath prior : priorAiPaths) {
+                prior.setStatus(PathStatus.ARCHIVED);
+                learningPathRepository.save(prior);
+            }
 
-        List<LearningPathResponse> savedResponses = new ArrayList<>();
-        for (LearningPath lp : newPaths) {
-            savedResponses.add(LearningPathResponse.from(learningPathRepository.save(lp)));
-        }
-        return new StudentLearningPathsResponse(studentId, savedResponses);
+            List<LearningPathResponse> savedResponses = new ArrayList<>();
+            for (LearningPath lp : newPaths) {
+                savedResponses.add(LearningPathResponse.from(learningPathRepository.save(lp)));
+            }
+            return new StudentLearningPathsResponse(studentId, savedResponses);
+        });
     }
 
     @Transactional
     public LearningPathResponse updatePath(Long pathId, UpdateLearningPathRequest req) {
         LearningPath path = findPathById(pathId);
         accessControlService.assertCanManageStudentLearningPath(path.getStudent().getId());
-        path.setTitle(req.title().trim());
+        path.setTitle(truncate(req.title().trim(), 255));
         path.setDescription(req.description());
-        path.setTargetSkillOrCourse(req.targetSkillOrCourse());
+        path.setTargetSkillOrCourse(truncate(req.targetSkillOrCourse(), 200));
         path.setRecommendedActivity(req.recommendedActivity());
         path.setRecommendationReason(req.recommendationReason());
         if (req.priority() != null) path.setPriority(req.priority());
@@ -170,12 +197,13 @@ public class LearningPathService {
         LearningPath path = findPathById(pathId);
         accessControlService.assertCanManageStudentLearningPath(path.getStudent().getId());
         LearningGoal goal = buildGoal(req);
-        path.addGoal(goal);
+        goal.setLearningPath(path);
+        LearningGoal savedGoal = learningGoalRepository.save(goal);
         if (path.getStatus() == PathStatus.COMPLETED) {
             path.setStatus(PathStatus.ACTIVE);
+            learningPathRepository.save(path);
         }
-        learningPathRepository.save(path);
-        return LearningGoalResponse.from(goal);
+        return LearningGoalResponse.from(savedGoal);
     }
 
     @Transactional
@@ -189,7 +217,6 @@ public class LearningPathService {
         goal.setCompletedAt(req.status() == GoalStatus.COMPLETED ? Instant.now() : null);
         learningGoalRepository.save(goal);
 
-        // Reload path goals and synchronize parent status
         LearningPath refreshed = learningPathRepository.findById(path.getId()).orElseThrow();
         List<LearningGoal> goals = refreshed.getGoals();
         boolean allCompleted = !goals.isEmpty() && goals.stream().allMatch(g -> g.getStatus() == GoalStatus.COMPLETED);
@@ -207,20 +234,24 @@ public class LearningPathService {
         );
     }
 
-    private List<LearningPath> buildRecommendedPaths(Student student, Prediction latestPred, AiRecommendResult result) {
+    private List<LearningPath> buildRecommendedPaths(
+            Student student,
+            Prediction latestPred,
+            RiskLevel latestRiskLevel,
+            AiRecommendResult result
+    ) {
         List<LearningPath> list = new ArrayList<>();
-        PriorityLevel defaultPriority = (latestPred != null && latestPred.getRiskLevel() == RiskLevel.HIGH)
-                ? PriorityLevel.HIGH
-                : PriorityLevel.MEDIUM;
+        PriorityLevel defaultPriority = latestRiskLevel == RiskLevel.HIGH ? PriorityLevel.HIGH : PriorityLevel.MEDIUM;
 
         if (result.learningPaths() != null && !result.learningPaths().isEmpty()) {
             for (AiRecommendResult.RecommendedPathDto dto : result.learningPaths()) {
                 LearningPath lp = new LearningPath();
                 lp.setStudent(student);
                 lp.setPrediction(latestPred);
-                lp.setTitle(dto.title() != null ? dto.title() : "Lộ trình học tập đề xuất");
+                lp.setSource(LearningPathSource.AI_RECOMMENDED);
+                lp.setTitle(truncate(dto.title() != null ? dto.title() : "Lộ trình học tập đề xuất", 255));
                 lp.setDescription(dto.description());
-                lp.setTargetSkillOrCourse(dto.targetSkillOrCourse());
+                lp.setTargetSkillOrCourse(truncate(dto.targetSkillOrCourse(), 200));
                 lp.setRecommendedActivity(dto.recommendedActivity());
                 lp.setRecommendationReason(dto.recommendationReason() != null ? dto.recommendationReason() : result.explanation());
                 lp.setPriority(PriorityLevel.parseOrDefault(dto.priority(), defaultPriority));
@@ -230,9 +261,9 @@ public class LearningPathService {
                 if (dto.goals() != null) {
                     for (AiRecommendResult.RecommendedGoalDto gDto : dto.goals()) {
                         LearningGoal g = new LearningGoal();
-                        g.setTitle(gDto.title() != null ? gDto.title() : "Mục tiêu học tập");
+                        g.setTitle(truncate(gDto.title() != null ? gDto.title() : "Mục tiêu học tập", 255));
                         g.setDescription(gDto.description());
-                        g.setTargetSubject(gDto.targetSubject());
+                        g.setTargetSubject(truncate(gDto.targetSubject(), 200));
                         g.setRecommendedActivity(gDto.recommendedActivity());
                         g.setReason(gDto.reason());
                         g.setPriority(PriorityLevel.parseOrDefault(gDto.priority(), defaultPriority));
@@ -247,9 +278,10 @@ public class LearningPathService {
             LearningPath lp = new LearningPath();
             lp.setStudent(student);
             lp.setPrediction(latestPred);
+            lp.setSource(LearningPathSource.AI_RECOMMENDED);
             lp.setTitle("Lộ trình học tập đề xuất");
             lp.setDescription("Lộ trình cá nhân hóa được đề xuất từ hệ thống AI dựa trên kết quả học tập hiện tại");
-            lp.setTargetSkillOrCourse(String.join(", ", result.recommendedCourses()));
+            lp.setTargetSkillOrCourse(truncate(String.join(", ", result.recommendedCourses()), 200));
             lp.setRecommendedActivity("Hoàn thành các môn học và mục tiêu ôn tập được đề xuất");
             lp.setRecommendationReason(result.explanation());
             lp.setPriority(defaultPriority);
@@ -259,8 +291,8 @@ public class LearningPathService {
 
             for (String course : result.recommendedCourses()) {
                 LearningGoal g = new LearningGoal();
-                g.setTitle("Cải thiện / Hoàn thành: " + course);
-                g.setTargetSubject(course);
+                g.setTitle(truncate("Cải thiện / Hoàn thành: " + course, 255));
+                g.setTargetSubject(truncate(course, 200));
                 g.setRecommendedActivity("Ôn tập kiến thức và hoàn thành bài tập môn " + course);
                 g.setReason(result.explanation());
                 g.setPriority(defaultPriority);
@@ -275,9 +307,9 @@ public class LearningPathService {
 
     private LearningGoal buildGoal(CreateLearningGoalRequest req) {
         LearningGoal g = new LearningGoal();
-        g.setTitle(req.title().trim());
+        g.setTitle(truncate(req.title().trim(), 255));
         g.setDescription(req.description());
-        g.setTargetSubject(req.targetSubject());
+        g.setTargetSubject(truncate(req.targetSubject(), 200));
         g.setRecommendedActivity(req.recommendedActivity());
         g.setReason(req.reason());
         g.setPriority(req.priority() != null ? req.priority() : PriorityLevel.MEDIUM);
@@ -286,9 +318,15 @@ public class LearningPathService {
         return g;
     }
 
+    private static String truncate(String value, int maxLength) {
+        if (value == null || value.length() <= maxLength) {
+            return value;
+        }
+        return value.substring(0, maxLength);
+    }
+
     private LearningPath findPathById(Long pathId) {
         return learningPathRepository.findById(pathId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lộ trình học tập với ID: " + pathId));
     }
 }
-

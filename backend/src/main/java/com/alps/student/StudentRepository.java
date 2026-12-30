@@ -1,11 +1,13 @@
 package com.alps.student;
 
 import com.alps.prediction.RiskLevel;
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -14,6 +16,10 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     boolean existsByStudentCodeIgnoreCase(String studentCode);
     boolean existsByUserId(Long userId);
     List<Student> findByCurrentAdvisorId(Long advisorId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT s FROM Student s WHERE s.id = :id")
+    Optional<Student> findByIdForUpdate(@Param("id") Long id);
 
     @Query("""
             SELECT s FROM Student s JOIN s.user u
@@ -28,10 +34,15 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
                    WHERE p.student.id = s.id
                      AND p.predictionType = com.alps.prediction.PredictionType.PREDICTION
                      AND p.riskLevel = :riskLevel
-                     AND p.predictedAt = (
-                         SELECT MAX(p2.predictedAt) FROM Prediction p2
+                     AND p.id = (
+                         SELECT MAX(p2.id) FROM Prediction p2
                          WHERE p2.student.id = s.id
                            AND p2.predictionType = com.alps.prediction.PredictionType.PREDICTION
+                           AND p2.predictedAt = (
+                               SELECT MAX(p3.predictedAt) FROM Prediction p3
+                               WHERE p3.student.id = s.id
+                                 AND p3.predictionType = com.alps.prediction.PredictionType.PREDICTION
+                           )
                      )
               ))
               AND (:predictedClass IS NULL OR :predictedClass = '' OR EXISTS (
@@ -39,10 +50,15 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
                    WHERE pc.student.id = s.id
                      AND pc.predictedClass IS NOT NULL
                      AND LOWER(pc.predictedClass) = LOWER(:predictedClass)
-                     AND pc.predictedAt = (
-                         SELECT MAX(pc2.predictedAt) FROM Prediction pc2
+                     AND pc.id = (
+                         SELECT MAX(pc2.id) FROM Prediction pc2
                          WHERE pc2.student.id = s.id
                            AND pc2.predictedClass IS NOT NULL
+                           AND pc2.predictedAt = (
+                               SELECT MAX(pc3.predictedAt) FROM Prediction pc3
+                               WHERE pc3.student.id = s.id
+                                 AND pc3.predictedClass IS NOT NULL
+                           )
                      )
               ))
             """)

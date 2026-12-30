@@ -23,6 +23,6 @@ public interface LearningPathRepository extends JpaRepository<LearningPath, Long
             """)
     List<LearningPath> findByStudentIdAndStatusWithGoals(@Param("studentId") Long studentId, @Param("status") PathStatus status);
 
-    List<LearningPath> findByStudentIdAndStatusAndPredictionIsNotNull(Long studentId, PathStatus status);
+    List<LearningPath> findByStudentIdAndStatusAndSource(Long studentId, PathStatus status, LearningPathSource source);
 }
 

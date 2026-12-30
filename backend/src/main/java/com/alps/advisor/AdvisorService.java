@@ -99,7 +99,7 @@ public class AdvisorService {
     @Transactional
     public AdvisorAssignmentResponse assignStudent(Long advisorId, AssignStudentRequest req) {
         Advisor advisor = findEntityById(advisorId);
-        Student student = studentRepository.findById(req.studentId())
+        Student student = studentRepository.findByIdForUpdate(req.studentId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sinh viên với ID: " + req.studentId()));
 
         Instant now = Instant.now();
@@ -128,13 +128,14 @@ public class AdvisorService {
 
     @Transactional
     public void unassignStudent(Long advisorId, Long studentId) {
+        Student student = studentRepository.findByIdForUpdate(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sinh viên với ID: " + studentId));
         AdvisorStudent active = advisorStudentRepository.findByAdvisorIdAndStudentIdAndActiveTrue(advisorId, studentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phân công đang hoạt động giữa cố vấn và sinh viên"));
         active.setActive(false);
         active.setUnassignedAt(Instant.now());
         advisorStudentRepository.save(active);
 
-        Student student = active.getStudent();
         if (student.getCurrentAdvisor() != null && student.getCurrentAdvisor().getId().equals(advisorId)) {
             student.setCurrentAdvisor(null);
             studentRepository.save(student);

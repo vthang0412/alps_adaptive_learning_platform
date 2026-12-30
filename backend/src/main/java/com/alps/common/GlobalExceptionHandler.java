@@ -51,15 +51,22 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiError> handleIllegalArgument(IllegalArgumentException ex, HttpServletRequest req) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
+                ApiError.of(400, "BAD_REQUEST", ex.getMessage(), req.getRequestURI())
+        );
+    }
+
     @ExceptionHandler({
-            IllegalArgumentException.class,
             HttpMessageNotReadableException.class,
             MissingServletRequestParameterException.class,
             MethodArgumentTypeMismatchException.class
     })
-    public ResponseEntity<ApiError> handleBadRequest(Exception ex, HttpServletRequest req) {
+    public ResponseEntity<ApiError> handleMalformedRequest(Exception ex, HttpServletRequest req) {
+        log.debug("Malformed request on {}: {}", req.getRequestURI(), ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
-                ApiError.of(400, "BAD_REQUEST", ex.getMessage(), req.getRequestURI())
+                ApiError.of(400, "BAD_REQUEST", "Định dạng dữ liệu hoặc tham số yêu cầu không hợp lệ", req.getRequestURI())
         );
     }
 

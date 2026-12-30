@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -21,6 +23,8 @@ import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class AiServiceClient {
+
+    private static final Logger log = LoggerFactory.getLogger(AiServiceClient.class);
 
     private final RestClient aiRestClient;
     private final ObjectMapper objectMapper;
@@ -43,7 +47,8 @@ public class AiServiceClient {
             String service = String.valueOf(map.getOrDefault("service", "alps-ai-service"));
             return new AiHealthResponse(status, service, null, map);
         } catch (Exception ex) {
-            return new AiHealthResponse("DOWN", "alps-ai-service", ex.getMessage(), Map.of());
+            log.warn("AI Service health probe failed: {}", ex.getMessage());
+            return new AiHealthResponse("DOWN", "alps-ai-service", "AI Service không phản hồi", Map.of());
         }
     }
 
@@ -172,7 +177,8 @@ public class AiServiceClient {
             }
             return body;
         } catch (RestClientResponseException | ResourceAccessException ex) {
-            throw new AiServiceUnavailableException(errorMessage + " (" + ex.getMessage() + ")", ex);
+            log.warn("AI Service GET {} failed: {}", uri, ex.getMessage());
+            throw new AiServiceUnavailableException(errorMessage, ex);
         }
     }
 

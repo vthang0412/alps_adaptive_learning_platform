@@ -41,7 +41,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class DashboardService {
@@ -59,6 +61,7 @@ public class DashboardService {
     private final AiServiceClient aiServiceClient;
     private final AccessControlService accessControlService;
     private final ObjectMapper objectMapper;
+    private final TransactionTemplate readTx;
 
     public DashboardService(
             StudentRepository studentRepository,
@@ -73,7 +76,8 @@ public class DashboardService {
             ModelVersionService modelVersionService,
             AiServiceClient aiServiceClient,
             AccessControlService accessControlService,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            PlatformTransactionManager transactionManager
     ) {
         this.studentRepository = studentRepository;
         this.advisorRepository = advisorRepository;
@@ -88,6 +92,8 @@ public class DashboardService {
         this.aiServiceClient = aiServiceClient;
         this.accessControlService = accessControlService;
         this.objectMapper = objectMapper;
+        this.readTx = new TransactionTemplate(transactionManager);
+        this.readTx.setReadOnly(true);
     }
 
     @Transactional(readOnly = true)
@@ -104,15 +110,15 @@ public class DashboardService {
 
         StudentPerformanceResponse perf = studentPerformanceService.buildPerformanceUnchecked(studentId);
         PredictionResponse latestPrediction = predictionRepository
-                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(studentId, PredictionType.PREDICTION)
+                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(studentId, PredictionType.PREDICTION)
                 .map(p -> PredictionResponse.from(p, objectMapper))
                 .orElse(null);
         PredictionResponse latestClassification = predictionRepository
-                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(studentId, PredictionType.CLASSIFICATION)
+                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(studentId, PredictionType.CLASSIFICATION)
                 .map(p -> PredictionResponse.from(p, objectMapper))
                 .orElse(null);
         PredictionResponse latestClustering = predictionRepository
-                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(studentId, PredictionType.CLUSTERING)
+                .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(studentId, PredictionType.CLUSTERING)
                 .map(p -> PredictionResponse.from(p, objectMapper))
                 .orElse(null);
 
@@ -127,7 +133,7 @@ public class DashboardService {
                 .toList();
 
         List<PredictionResponse> predictionHistory = predictionRepository
-                .findTop10ByStudentIdOrderByPredictedAtDesc(studentId)
+                .findTop10ByStudentIdOrderByPredictedAtDescIdDesc(studentId)
                 .stream()
                 .map(p -> PredictionResponse.from(p, objectMapper))
                 .toList();
@@ -167,10 +173,10 @@ public class DashboardService {
 
         for (Student s : students) {
             Prediction latestPred = predictionRepository
-                    .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(s.getId(), PredictionType.PREDICTION)
+                    .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(s.getId(), PredictionType.PREDICTION)
                     .orElse(null);
             Prediction latestClass = predictionRepository
-                    .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDesc(s.getId(), PredictionType.CLASSIFICATION)
+                    .findFirstByStudentIdAndPredictionTypeOrderByPredictedAtDescIdDesc(s.getId(), PredictionType.CLASSIFICATION)
                     .orElse(null);
 
             String effectiveClass = resolveEffectiveClass(latestPred, latestClass);
@@ -211,30 +217,33 @@ public class DashboardService {
         );
     }
 
-    @Transactional(readOnly = true)
     public AdminDashboardResponse getAdminDashboard() {
-        Map<String, Long> usersByRole = new LinkedHashMap<>();
-        for (RoleName role : RoleName.values()) {
-            usersByRole.put(role.name(), userRepository.countByRoleName(role));
-        }
-        Map<String, Long> usersByStatus = new LinkedHashMap<>();
-        for (UserStatus status : UserStatus.values()) {
-            usersByStatus.put(status.name(), userRepository.countByStatus(status));
-        }
+        // Run external AI health probe OUTSIDE any DB transaction so HikariCP connections are never held during HTTP I/O
+        var aiHealth = aiServiceClient.checkHealth();
+        return readTx.execute(status -> {
+            Map<String, Long> usersByRole = new LinkedHashMap<>();
+            for (RoleName role : RoleName.values()) {
+                usersByRole.put(role.name(), userRepository.countByRoleName(role));
+            }
+            Map<String, Long> usersByStatus = new LinkedHashMap<>();
+            for (UserStatus uStatus : UserStatus.values()) {
+                usersByStatus.put(uStatus.name(), userRepository.countByStatus(uStatus));
+            }
 
-        return new AdminDashboardResponse(
-                userRepository.count(),
-                usersByRole,
-                usersByStatus,
-                studentRepository.count(),
-                advisorRepository.count(),
-                courseRepository.count(),
-                academicRecordRepository.count(),
-                predictionRepository.count(),
-                "UP",
-                aiServiceClient.checkHealth(),
-                modelVersionService.getActiveModels()
-        );
+            return new AdminDashboardResponse(
+                    userRepository.count(),
+                    usersByRole,
+                    usersByStatus,
+                    studentRepository.count(),
+                    advisorRepository.count(),
+                    courseRepository.count(),
+                    academicRecordRepository.count(),
+                    predictionRepository.count(),
+                    "UP",
+                    aiHealth,
+                    modelVersionService.getActiveModels()
+            );
+        });
     }
 
     private String resolveEffectiveClass(Prediction latestPred, Prediction latestClass) {

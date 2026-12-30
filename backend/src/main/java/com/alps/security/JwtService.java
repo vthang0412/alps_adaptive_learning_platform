@@ -12,12 +12,15 @@ import java.util.Map;
 import java.util.UUID;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 
 @Service
 public class JwtService {
 
+    private static final Logger log = LoggerFactory.getLogger(JwtService.class);
     private static final String HMAC_ALG = "HmacSHA256";
     private static final Base64.Encoder URL_ENCODER = Base64.getUrlEncoder().withoutPadding();
     private static final Base64.Decoder URL_DECODER = Base64.getUrlDecoder();
@@ -29,6 +32,9 @@ public class JwtService {
     public JwtService(JwtProperties properties, ObjectMapper objectMapper) {
         if (properties.getSecret() == null || properties.getSecret().getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("JWT secret must be configured with at least 32 bytes");
+        }
+        if (properties.getSecret().startsWith("CHANGE_ME_")) {
+            log.warn("SECURITY WARNING: JWT_SECRET is using a placeholder value (CHANGE_ME_*). Replace it with a strong random secret in non-development environments.");
         }
         this.secretBytes = properties.getSecret().getBytes(StandardCharsets.UTF_8);
         this.expirationMs = properties.getExpiration();
@@ -86,24 +92,20 @@ public class JwtService {
                 throw new BadCredentialsException("Thuật toán JWT không được hỗ trợ");
             }
             Map<String, Object> payload = objectMapper.readValue(URL_DECODER.decode(parts[1]), new TypeReference<>() {});
-            String subject = String.valueOf(payload.get("sub"));
-            Number uid = (Number) payload.get("uid");
-            String role = String.valueOf(payload.get("role"));
-            String jti = String.valueOf(payload.get("jti"));
-            Number iat = (Number) payload.get("iat");
-            Number exp = (Number) payload.get("exp");
+            String subject = extractRequiredString(payload, "sub");
+            long uid = extractRequiredLong(payload, "uid");
+            String role = extractRequiredString(payload, "role");
+            String jti = extractRequiredString(payload, "jti");
+            long iat = extractRequiredLong(payload, "iat");
+            long exp = extractRequiredLong(payload, "exp");
 
-            if (subject == null || uid == null || role == null || jti == null || iat == null || exp == null) {
-                throw new BadCredentialsException("JWT thiếu thông tin bắt buộc");
-            }
-
-            Instant issuedAt = Instant.ofEpochSecond(iat.longValue());
-            Instant expiresAt = Instant.ofEpochSecond(exp.longValue());
-            if (Instant.now().isAfter(expiresAt) || Instant.now().equals(expiresAt)) {
+            Instant issuedAt = Instant.ofEpochSecond(iat);
+            Instant expiresAt = Instant.ofEpochSecond(exp);
+            if (!Instant.now().isBefore(expiresAt)) {
                 throw new BadCredentialsException("JWT đã hết hạn");
             }
 
-            return new JwtClaims(subject, uid.longValue(), role, jti, issuedAt, expiresAt);
+            return new JwtClaims(subject, uid, role, jti, issuedAt, expiresAt);
         } catch (BadCredentialsException e) {
             throw e;
         } catch (Exception e) {
@@ -113,6 +115,25 @@ public class JwtService {
 
     public long getExpirationMs() {
         return expirationMs;
+    }
+
+    private String extractRequiredString(Map<String, Object> payload, String key) {
+        Object val = payload.get(key);
+        if (!(val instanceof String s) || s.isBlank()) {
+            throw new BadCredentialsException("JWT thiếu thông tin bắt buộc: " + key);
+        }
+        return s;
+    }
+
+    private long extractRequiredLong(Map<String, Object> payload, String key) {
+        Object val = payload.get(key);
+        if (val instanceof Integer i) {
+            return i.longValue();
+        }
+        if (val instanceof Long l) {
+            return l;
+        }
+        throw new BadCredentialsException("JWT chứa giá trị số không hợp lệ: " + key);
     }
 
     private byte[] sign(String signingInput) {
@@ -125,4 +146,3 @@ public class JwtService {
         }
     }
 }
-

@@ -65,12 +65,12 @@ public class AuthService {
                 .or(() -> userRepository.findByEmailIgnoreCase(identifier))
                 .orElseThrow(() -> new BadCredentialsException("Thông tin đăng nhập không chính xác"));
 
-        if (user.getStatus() != UserStatus.ACTIVE) {
-            throw new AccountInactiveException("Tài khoản hiện đang bị khóa hoặc chưa kích hoạt");
-        }
-
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new BadCredentialsException("Thông tin đăng nhập không chính xác");
+        }
+
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            throw new AccountInactiveException("Tài khoản hiện đang bị khóa hoặc chưa kích hoạt");
         }
 
         user.setLastLoginAt(Instant.now());

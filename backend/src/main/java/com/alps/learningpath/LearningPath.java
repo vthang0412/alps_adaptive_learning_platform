@@ -59,6 +59,10 @@ public class LearningPath {
     @Column(name = "status", nullable = false, length = 20)
     private PathStatus status = PathStatus.ACTIVE;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "source", nullable = false, length = 20)
+    private LearningPathSource source = LearningPathSource.MANUAL;
+
     @OneToMany(mappedBy = "learningPath", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id ASC")
     private List<LearningGoal> goals = new ArrayList<>();
@@ -76,6 +80,7 @@ public class LearningPath {
         if (updatedAt == null) updatedAt = now;
         if (priority == null) priority = PriorityLevel.MEDIUM;
         if (status == null) status = PathStatus.ACTIVE;
+        if (source == null) source = LearningPathSource.MANUAL;
     }
 
     @PreUpdate
