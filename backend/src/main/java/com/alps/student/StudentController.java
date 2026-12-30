@@ -1,15 +1,21 @@
 package com.alps.student;
 
+import com.alps.academic.StudentPerformanceService;
+import com.alps.academic.dto.StudentPerformanceResponse;
 import com.alps.common.PageResponse;
+import com.alps.lms.LearningActivityService;
+import com.alps.lms.dto.LearningActivityResponse;
 import com.alps.student.dto.CreateStudentRequest;
 import com.alps.student.dto.StudentResponse;
 import com.alps.student.dto.UpdateStudentProfileRequest;
 import com.alps.student.dto.UpdateStudentRequest;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.time.LocalDate;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -20,9 +26,17 @@ import org.springframework.web.bind.annotation.*;
 public class StudentController {
 
     private final StudentService studentService;
+    private final StudentPerformanceService studentPerformanceService;
+    private final LearningActivityService learningActivityService;
 
-    public StudentController(StudentService studentService) {
+    public StudentController(
+            StudentService studentService,
+            StudentPerformanceService studentPerformanceService,
+            LearningActivityService learningActivityService
+    ) {
         this.studentService = studentService;
+        this.studentPerformanceService = studentPerformanceService;
+        this.learningActivityService = learningActivityService;
     }
 
     @GetMapping
@@ -61,5 +75,21 @@ public class StudentController {
     public StudentResponse updateProfile(@PathVariable Long id, @Valid @RequestBody UpdateStudentProfileRequest request) {
         return studentService.updateProfile(id, request);
     }
-}
 
+    @GetMapping("/{id}/performance")
+    public StudentPerformanceResponse getPerformance(@PathVariable Long id) {
+        return studentPerformanceService.getStudentPerformance(id);
+    }
+
+    @GetMapping("/{id}/activities")
+    public PageResponse<LearningActivityResponse> getActivities(
+            @PathVariable Long id,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100), Sort.by(Sort.Direction.DESC, "activityDate"));
+        return PageResponse.from(learningActivityService.listForStudent(id, fromDate, toDate, pageable));
+    }
+}
