@@ -1,18 +1,35 @@
 package com.alps.security;
 
+import com.alps.user.User;
+import com.alps.user.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
+    private final UserRepository userRepository;
+
+    public UserDetailsServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
     @Override
-    @Transactional
-    public UserDetails loadUserByUsername(String username) {
-        // TODO: Implement user loading from database
-        // For now, throw exception to indicate not yet connected to DB
-        throw new RuntimeException("User details service not yet implemented - no database connection");
+    @Transactional(readOnly = true)
+    public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
+        User user = userRepository.findByUsernameIgnoreCase(identifier)
+                .or(() -> userRepository.findByEmailIgnoreCase(identifier))
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy tài khoản: " + identifier));
+        return new CustomUserDetails(user);
+    }
+
+    @Transactional(readOnly = true)
+    public CustomUserDetails loadUserById(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy tài khoản với ID: " + userId));
+        return new CustomUserDetails(user);
     }
 }
