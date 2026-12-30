@@ -221,7 +221,8 @@ class AcademicAndLmsIntegrationTest {
                         .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/api/v1/audit-logs?entityType=ACADEMIC_RECORD")
+        long adminUserId = userRepository.findByUsernameIgnoreCase("acad_admin").orElseThrow().getId();
+        mockMvc.perform(get("/api/v1/audit-logs?entityType=ACADEMIC_RECORD&actorUserId=" + adminUserId)
                         .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalElements").value(3));

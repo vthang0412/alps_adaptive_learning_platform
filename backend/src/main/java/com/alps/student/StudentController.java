@@ -5,6 +5,8 @@ import com.alps.academic.dto.StudentPerformanceResponse;
 import com.alps.common.PageResponse;
 import com.alps.lms.LearningActivityService;
 import com.alps.lms.dto.LearningActivityResponse;
+import com.alps.prediction.PredictionService;
+import com.alps.prediction.dto.PredictionResponse;
 import com.alps.student.dto.CreateStudentRequest;
 import com.alps.student.dto.StudentResponse;
 import com.alps.student.dto.UpdateStudentProfileRequest;
@@ -28,15 +30,18 @@ public class StudentController {
     private final StudentService studentService;
     private final StudentPerformanceService studentPerformanceService;
     private final LearningActivityService learningActivityService;
+    private final PredictionService predictionService;
 
     public StudentController(
             StudentService studentService,
             StudentPerformanceService studentPerformanceService,
-            LearningActivityService learningActivityService
+            LearningActivityService learningActivityService,
+            PredictionService predictionService
     ) {
         this.studentService = studentService;
         this.studentPerformanceService = studentPerformanceService;
         this.learningActivityService = learningActivityService;
+        this.predictionService = predictionService;
     }
 
     @GetMapping
@@ -91,5 +96,15 @@ public class StudentController {
     ) {
         Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100), Sort.by(Sort.Direction.DESC, "activityDate"));
         return PageResponse.from(learningActivityService.listForStudent(id, fromDate, toDate, pageable));
+    }
+
+    @GetMapping("/{id}/predictions")
+    public PageResponse<PredictionResponse> getPredictions(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100));
+        return PageResponse.from(predictionService.getStudentPredictions(id, pageable));
     }
 }

@@ -28,9 +28,9 @@ public class RestClientConfig {
             RestTemplate aiRestTemplate,
             @Value("${alps.ai.base-url:http://localhost:8000}") String baseUrl
     ) {
-        return RestClient.builder(aiRestTemplate)
+        return RestClient.builder()
                 .baseUrl(baseUrl)
+                .requestFactory((uri, httpMethod) -> aiRestTemplate.getRequestFactory().createRequest(uri, httpMethod))
                 .build();
     }
 }
-
