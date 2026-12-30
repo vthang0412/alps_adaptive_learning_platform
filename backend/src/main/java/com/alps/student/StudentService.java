@@ -5,6 +5,7 @@ import com.alps.advisor.dto.AssignStudentRequest;
 import com.alps.audit.AuditService;
 import com.alps.common.exception.DuplicateResourceException;
 import com.alps.common.exception.ResourceNotFoundException;
+import com.alps.prediction.RiskLevel;
 import com.alps.security.AccessControlService;
 import com.alps.student.dto.CreateStudentRequest;
 import com.alps.student.dto.StudentResponse;
@@ -42,8 +43,17 @@ public class StudentService {
     }
 
     @Transactional(readOnly = true)
-    public Page<StudentResponse> search(String q, String major, Integer enrollmentYear, Long advisorId, Pageable pageable) {
-        return studentRepository.search(q, major, enrollmentYear, advisorId, pageable).map(StudentResponse::from);
+    public Page<StudentResponse> search(
+            String q,
+            String major,
+            Integer enrollmentYear,
+            Long advisorId,
+            RiskLevel riskLevel,
+            String predictedClass,
+            Pageable pageable
+    ) {
+        return studentRepository.search(q, major, enrollmentYear, advisorId, riskLevel, predictedClass, pageable)
+                .map(StudentResponse::from);
     }
 
     @Transactional(readOnly = true)

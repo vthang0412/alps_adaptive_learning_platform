@@ -8,6 +8,7 @@ import com.alps.advisor.dto.UpdateAdvisorRequest;
 import com.alps.audit.AuditService;
 import com.alps.common.exception.DuplicateResourceException;
 import com.alps.common.exception.ResourceNotFoundException;
+import com.alps.prediction.RiskLevel;
 import com.alps.security.AccessControlService;
 import com.alps.student.Student;
 import com.alps.student.StudentRepository;
@@ -143,9 +144,16 @@ public class AdvisorService {
     }
 
     @Transactional(readOnly = true)
-    public Page<StudentResponse> getAssignedStudents(Long requestedAdvisorId, String q, Pageable pageable) {
+    public Page<StudentResponse> getAssignedStudents(
+            Long requestedAdvisorId,
+            String q,
+            RiskLevel riskLevel,
+            String predictedClass,
+            Pageable pageable
+    ) {
         Long advisorId = accessControlService.resolveTargetAdvisorId(requestedAdvisorId);
-        return studentRepository.search(q, null, null, advisorId, pageable).map(StudentResponse::from);
+        return studentRepository.search(q, null, null, advisorId, riskLevel, predictedClass, pageable)
+                .map(StudentResponse::from);
     }
 
     @Transactional(readOnly = true)

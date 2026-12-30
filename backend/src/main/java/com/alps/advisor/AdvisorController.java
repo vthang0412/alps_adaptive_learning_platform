@@ -6,6 +6,9 @@ import com.alps.advisor.dto.AssignStudentRequest;
 import com.alps.advisor.dto.CreateAdvisorRequest;
 import com.alps.advisor.dto.UpdateAdvisorRequest;
 import com.alps.common.PageResponse;
+import com.alps.dashboard.DashboardService;
+import com.alps.dashboard.dto.StudentDashboardResponse;
+import com.alps.prediction.RiskLevel;
 import com.alps.student.dto.StudentResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,9 +25,11 @@ import org.springframework.web.bind.annotation.*;
 public class AdvisorController {
 
     private final AdvisorService advisorService;
+    private final DashboardService dashboardService;
 
-    public AdvisorController(AdvisorService advisorService) {
+    public AdvisorController(AdvisorService advisorService, DashboardService dashboardService) {
         this.advisorService = advisorService;
+        this.dashboardService = dashboardService;
     }
 
     @GetMapping
@@ -51,17 +56,19 @@ public class AdvisorController {
     public PageResponse<StudentResponse> getAssignedStudents(
             @RequestParam(required = false) Long advisorId,
             @RequestParam(required = false) String q,
+            @RequestParam(required = false) RiskLevel riskLevel,
+            @RequestParam(required = false) String predictedClass,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
         Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100), Sort.by(Sort.Direction.DESC, "createdAt"));
-        return PageResponse.from(advisorService.getAssignedStudents(advisorId, q, pageable));
+        return PageResponse.from(advisorService.getAssignedStudents(advisorId, q, riskLevel, predictedClass, pageable));
     }
 
     @GetMapping("/students/{studentId}")
     @PreAuthorize("hasAnyRole('ADVISOR', 'ADMIN')")
-    public StudentResponse getAssignedStudent(@PathVariable Long studentId) {
-        return advisorService.getAssignedStudentDetail(studentId);
+    public StudentDashboardResponse getAssignedStudent(@PathVariable Long studentId) {
+        return dashboardService.getStudentDashboard(studentId);
     }
 
     @GetMapping("/{id}")

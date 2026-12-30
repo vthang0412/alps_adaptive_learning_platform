@@ -6,6 +6,7 @@ import com.alps.common.PageResponse;
 import com.alps.lms.LearningActivityService;
 import com.alps.lms.dto.LearningActivityResponse;
 import com.alps.prediction.PredictionService;
+import com.alps.prediction.RiskLevel;
 import com.alps.prediction.dto.PredictionResponse;
 import com.alps.student.dto.CreateStudentRequest;
 import com.alps.student.dto.StudentResponse;
@@ -51,11 +52,13 @@ public class StudentController {
             @RequestParam(required = false) String major,
             @RequestParam(required = false) Integer enrollmentYear,
             @RequestParam(required = false) Long advisorId,
+            @RequestParam(required = false) RiskLevel riskLevel,
+            @RequestParam(required = false) String predictedClass,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
         Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), 100), Sort.by(Sort.Direction.DESC, "createdAt"));
-        return PageResponse.from(studentService.search(q, major, enrollmentYear, advisorId, pageable));
+        return PageResponse.from(studentService.search(q, major, enrollmentYear, advisorId, riskLevel, predictedClass, pageable));
     }
 
     @GetMapping("/{id}")
