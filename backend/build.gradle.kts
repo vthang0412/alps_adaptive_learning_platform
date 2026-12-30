@@ -49,3 +49,21 @@ tasks.withType<JavaCompile> {
 tasks.withType<Test> {
     useJUnitPlatform()
 }
+
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+    listOf(file("../.env"), file(".env"))
+        .filter { it.isFile }
+        .forEach { envFile ->
+            envFile.readLines()
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains("=") }
+                .forEach { line ->
+                    val idx = line.indexOf('=')
+                    val key = line.substring(0, idx).trim()
+                    val value = line.substring(idx + 1).trim().removeSurrounding("\"").removeSurrounding("'")
+                    if (System.getenv(key) == null) {
+                        environment(key, value)
+                    }
+                }
+        }
+}
