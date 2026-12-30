@@ -1,5 +1,7 @@
 package com.alps.auth;
 
+import com.alps.advisor.Advisor;
+import com.alps.advisor.AdvisorRepository;
 import com.alps.audit.AuditService;
 import com.alps.auth.dto.LoginRequest;
 import com.alps.auth.dto.LoginResponse;
@@ -10,6 +12,8 @@ import com.alps.security.CustomUserDetails;
 import com.alps.security.JwtClaims;
 import com.alps.security.JwtService;
 import com.alps.security.TokenRevocationService;
+import com.alps.student.Student;
+import com.alps.student.StudentRepository;
 import com.alps.user.User;
 import com.alps.user.UserRepository;
 import com.alps.user.UserStatus;
@@ -25,6 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class AuthService {
 
     private final UserRepository userRepository;
+    private final StudentRepository studentRepository;
+    private final AdvisorRepository advisorRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final TokenRevocationService tokenRevocationService;
@@ -32,12 +38,16 @@ public class AuthService {
 
     public AuthService(
             UserRepository userRepository,
+            StudentRepository studentRepository,
+            AdvisorRepository advisorRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
             TokenRevocationService tokenRevocationService,
             AuditService auditService
     ) {
         this.userRepository = userRepository;
+        this.studentRepository = studentRepository;
+        this.advisorRepository = advisorRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.tokenRevocationService = tokenRevocationService;
@@ -68,7 +78,7 @@ public class AuthService {
 
         String token = jwtService.generateToken(user);
         auditService.log("USER_LOGIN", "USER", String.valueOf(user.getId()), null, user.getUsername());
-        return new LoginResponse(token, "Bearer", jwtService.getExpirationMs(), toProfile(user, null, null));
+        return new LoginResponse(token, "Bearer", jwtService.getExpirationMs(), toProfile(user));
     }
 
     @Transactional
@@ -89,10 +99,12 @@ public class AuthService {
         }
         User user = userRepository.findById(details.getUserId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng"));
-        return toProfile(user, null, null);
+        return toProfile(user);
     }
 
-    protected UserProfileResponse toProfile(User user, Long studentId, Long advisorId) {
+    private UserProfileResponse toProfile(User user) {
+        Long studentId = studentRepository.findByUserId(user.getId()).map(Student::getId).orElse(null);
+        Long advisorId = advisorRepository.findByUserId(user.getId()).map(Advisor::getId).orElse(null);
         return new UserProfileResponse(
                 user.getId(),
                 user.getUsername(),
@@ -105,4 +117,3 @@ public class AuthService {
         );
     }
 }
-
