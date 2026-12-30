@@ -1,15 +1,18 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb
+    url: jdbc:h2:mem:alps_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     show-sql: false
+    open-in-view: false
   flyway:
-    enabled: false
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: true
 
 management:
   endpoints:
@@ -17,5 +20,21 @@ management:
       exposure:
         include: health,info,metrics
 
+jwt:
+  secret: test-jwt-secret-key-at-least-32-characters-long-alps
+  expiration: 3600000
+
+alps:
+  ai:
+    base-url: http://localhost:18000
+    connect-timeout-ms: 1000
+    read-timeout-ms: 2000
+  cors:
+    allowed-origins: http://localhost:5173
+  bootstrap-admin:
+    username: ""
+    email: ""
+    password: ""
+
 server:
-  port: 8081
+  port: 0
