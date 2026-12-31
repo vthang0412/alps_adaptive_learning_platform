@@ -40,7 +40,6 @@ services:
       JWT_SECRET: CHANGE_ME_AT_LEAST_32_CHARS_RANDOM_SECRET
       JWT_EXPIRATION_MS: 3600000
       SPRING_PROFILES_ACTIVE: docker
-      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-alps}
     ports:
       - "8080:8080"
     volumes:

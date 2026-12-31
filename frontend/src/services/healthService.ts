@@ -1,28 +1,14 @@
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
+import type { HealthStatus, ServiceHealth } from '../types/health';
 import { getEnv } from '../utils/env';
+import { apiClient, getApiErrorMessage } from './apiClient';
 
-export interface HealthStatus {
-  status: 'UP' | 'DOWN' | 'CHECKING';
-  detail?: string;
-}
-
-export interface ServiceHealth {
-  name: string;
-  status: HealthStatus;
-}
-
-export const apiClient = axios.create({
-  baseURL: getEnv('VITE_API_BASE_URL', '/api/v1'),
-  timeout: 5000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+export type { HealthStatus, ServiceHealth };
 
 export async function checkBackendHealth(): Promise<ServiceHealth> {
   try {
     const { data } = await apiClient.get<{ status: string; service?: string }>('/health');
-    const status: HealthStatus['status'] = data.status === 'UP' ? 'UP' : 'DOWN';
+    const status: HealthStatus = data.status === 'UP' ? 'UP' : 'DOWN';
     return {
       name: 'Backend (Spring Boot)',
       status,
@@ -32,9 +18,7 @@ export async function checkBackendHealth(): Promise<ServiceHealth> {
     return {
       name: 'Backend (Spring Boot)',
       status: 'DOWN',
-      detail: (error as AxiosError)?.response
-        ? (error as AxiosError).response.data
-        : 'Không thể kết nối tới dịch vụ',
+      detail: error instanceof Error ? error.message : getApiErrorMessage(error),
     };
   }
 }
@@ -45,7 +29,7 @@ export async function checkAiHealth(): Promise<ServiceHealth> {
     const { data } = await axios.get<{ status: string }>(`${baseURL.replace(/\/$/, '')}/health`, {
       timeout: 5000,
     });
-    const status: HealthStatus['status'] = data.status === 'UP' ? 'UP' : 'DOWN';
+    const status: HealthStatus = data.status === 'UP' ? 'UP' : 'DOWN';
     return {
       name: 'AI Service (FastAPI)',
       status,
@@ -55,9 +39,7 @@ export async function checkAiHealth(): Promise<ServiceHealth> {
     return {
       name: 'AI Service (FastAPI)',
       status: 'DOWN',
-      detail: (error as AxiosError)?.response
-        ? (error as AxiosError).response.data
-        : 'Không thể kết nối tới dịch vụ',
+      detail: getApiErrorMessage(error),
     };
   }
 }

@@ -1,60 +1,87 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Input } from '../ui/Input';
-import { Button } from '../ui/Button';
-import { useAuthLayout } from '../layouts/AuthLayout';
+import { useState, type FormEvent } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { getHomePathForRole, useAuth } from '../../context/AuthContext';
+import { Button } from '../../ui/Button';
+import { Input } from '../../ui/Input';
+import { ErrorAlert } from '../../ui/Primitives';
 
 export const LoginPage = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const { user, login } = useAuth();
   const navigate = useNavigate();
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  if (user) {
+    return <Navigate to={getHomePathForRole(user.role)} replace />;
+  }
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setError(null);
+    setSubmitting(true);
     try {
-      // TODO: Implement actual auth login API call
-      // const response = await api.post('/api/v1/auth/login', { email, password });
-      // const token = response.data.token;
-      // localStorage.setItem('token', token);
-      navigate('/student');
-    } catch (error) {
-      console.error('Login failed', error);
+      const profile = await login(identifier.trim(), password);
+      navigate(getHomePathForRole(profile.role), { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Đăng nhập không thành công');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
-      <div className="w-full max-w-md bg-white rounded-lg p-8 shadow-lg">
-        <h2 className="text-2xl font-bold text-slate-900 mb-6">Dang nhap he thong</h2>
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
-            <Input
-              type="email"
-              placeholder="example@alps.edu.vn"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-indigo-50 via-slate-50 to-orange-50/40 p-4">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-extrabold text-white shadow-sm">
+            A
           </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Mat khau</label>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+          <h1 className="text-2xl font-bold text-slate-900">Đăng nhập ALPS</h1>
+          <p className="mt-1 text-sm text-slate-500">Nền tảng Học tập Thích ứng & Dự đoán Kết quả</p>
+        </div>
+
+        {error && (
+          <div className="mb-4">
+            <ErrorAlert message={error} onDismiss={() => setError(null)} />
           </div>
-          <Button type="submit" disabled={loading}>
-            {loading ? 'Dang nhap...' : 'Dang nhap'}
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input
+            id="identifier"
+            label="Email hoặc tên đăng nhập"
+            type="text"
+            autoComplete="username"
+            placeholder="sv001 hoặc sv001@alps.edu.vn"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            required
+          />
+          <Input
+            id="password"
+            label="Mật khẩu"
+            type="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <Button type="submit" disabled={submitting} className="w-full">
+            {submitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </Button>
         </form>
+
+        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+          <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-700">
+            Chưa có tài khoản?
+          </Link>
+          <Link to="/health" className="hover:text-slate-700">
+            Kiểm tra hệ thống
+          </Link>
+        </div>
       </div>
     </div>
   );

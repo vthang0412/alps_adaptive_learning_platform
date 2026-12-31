@@ -1,12 +1,10 @@
-import { Routes } from 'react-router-dom';
-import { routes } from './routes';
-import { NotFoundPage } from './pages/NotFoundPage';
+import { AuthProvider } from './context/AuthContext';
+import { AppRoutes } from './routes';
 
 export function App() {
   return (
-    <Routes>
-      {routes}
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }

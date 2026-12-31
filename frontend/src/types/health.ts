@@ -1,9 +1,7 @@
-export interface HealthStatus {
-  status: 'UP' | 'DOWN' | 'CHECKING';
-  detail?: string;
-}
+export type HealthStatus = 'UP' | 'DOWN' | 'CHECKING';
 
 export interface ServiceHealth {
   name: string;
   status: HealthStatus;
+  detail: string;
 }
