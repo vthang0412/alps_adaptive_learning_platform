@@ -1,0 +1,1966 @@
+{
+  "generatedAt": "2026-12-31T09:45:04.467Z",
+  "nodes": [
+    {
+      "id": "frontend/src/App.tsx",
+      "group": "frontend",
+      "lines": 11,
+      "exports": [
+        "App"
+      ]
+    },
+    {
+      "id": "frontend/src/components/ProtectedRoute.tsx",
+      "group": "frontend",
+      "lines": 34,
+      "exports": [
+        "ProtectedRoute"
+      ]
+    },
+    {
+      "id": "frontend/src/components/StatusCard.tsx",
+      "group": "frontend",
+      "lines": 29,
+      "exports": [
+        "StatusCard"
+      ]
+    },
+    {
+      "id": "frontend/src/context/AuthContext.tsx",
+      "group": "frontend",
+      "lines": 86,
+      "exports": [
+        "getHomePathForRole",
+        "AuthProvider",
+        "useAuth"
+      ]
+    },
+    {
+      "id": "frontend/src/hooks/useSystemHealth.ts",
+      "group": "frontend",
+      "lines": 30,
+      "exports": [
+        "useSystemHealth"
+      ]
+    },
+    {
+      "id": "frontend/src/layouts/AuthLayout.tsx",
+      "group": "frontend",
+      "lines": 5,
+      "exports": [
+        "AuthLayout"
+      ]
+    },
+    {
+      "id": "frontend/src/layouts/DashboardLayout.tsx",
+      "group": "frontend",
+      "lines": 177,
+      "exports": [
+        "DashboardLayoutProps",
+        "DashboardLayout"
+      ]
+    },
+    {
+      "id": "frontend/src/layouts/MainLayout.tsx",
+      "group": "frontend",
+      "lines": 23,
+      "exports": [
+        "MainLayout"
+      ]
+    },
+    {
+      "id": "frontend/src/main.tsx",
+      "group": "frontend",
+      "lines": 14,
+      "exports": []
+    },
+    {
+      "id": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "group": "frontend",
+      "lines": 512,
+      "exports": [
+        "AdminAcademicsPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "group": "frontend",
+      "lines": 189,
+      "exports": [
+        "AdminModelsPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "group": "frontend",
+      "lines": 199,
+      "exports": [
+        "AdminUsersPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/admin/Dashboard.tsx",
+      "group": "frontend",
+      "lines": 154,
+      "exports": [
+        "AdminDashboard"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "group": "frontend",
+      "lines": 288,
+      "exports": [
+        "AdvisorStudentDetailPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "group": "frontend",
+      "lines": 112,
+      "exports": [
+        "AdvisorStudentsPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/advisor/Dashboard.tsx",
+      "group": "frontend",
+      "lines": 143,
+      "exports": [
+        "AdvisorDashboard"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/auth/LoginPage.tsx",
+      "group": "frontend",
+      "lines": 89,
+      "exports": [
+        "LoginPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/auth/RegisterPage.tsx",
+      "group": "frontend",
+      "lines": 26,
+      "exports": [
+        "RegisterPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/NotFoundPage.tsx",
+      "group": "frontend",
+      "lines": 24,
+      "exports": [
+        "NotFoundPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/student/Dashboard.tsx",
+      "group": "frontend",
+      "lines": 319,
+      "exports": [
+        "StudentDashboard"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "group": "frontend",
+      "lines": 160,
+      "exports": [
+        "StudentLearningPathsPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "group": "frontend",
+      "lines": 115,
+      "exports": [
+        "StudentPerformancePage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "group": "frontend",
+      "lines": 147,
+      "exports": [
+        "StudentProfilePage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/system/HealthCheckPage.tsx",
+      "group": "frontend",
+      "lines": 38,
+      "exports": [
+        "HealthCheckPage"
+      ]
+    },
+    {
+      "id": "frontend/src/pages/SystemCheckPage.tsx",
+      "group": "frontend",
+      "lines": 39,
+      "exports": [
+        "SystemCheckPage"
+      ]
+    },
+    {
+      "id": "frontend/src/routes/index.tsx",
+      "group": "frontend",
+      "lines": 139,
+      "exports": [
+        "AppRoutes"
+      ]
+    },
+    {
+      "id": "frontend/src/services/alpsApi.ts",
+      "group": "frontend",
+      "lines": 333,
+      "exports": [
+        "alpsApi"
+      ]
+    },
+    {
+      "id": "frontend/src/services/apiClient.ts",
+      "group": "frontend",
+      "lines": 75,
+      "exports": [
+        "AUTH_TOKEN_KEY",
+        "getStoredToken",
+        "setStoredToken",
+        "apiClient",
+        "getApiErrorMessage"
+      ]
+    },
+    {
+      "id": "frontend/src/services/healthService.ts",
+      "group": "frontend",
+      "lines": 46,
+      "exports": []
+    },
+    {
+      "id": "frontend/src/test/setup.ts",
+      "group": "frontend",
+      "lines": 8,
+      "exports": []
+    },
+    {
+      "id": "frontend/src/types/api.ts",
+      "group": "frontend",
+      "lines": 320,
+      "exports": [
+        "RoleName",
+        "UserStatus",
+        "RiskLevel",
+        "PriorityLevel",
+        "PathStatus",
+        "GoalStatus",
+        "ModelStage",
+        "PageResponse",
+        "UserProfileResponse",
+        "LoginResponse",
+        "UserResponse",
+        "StudentResponse",
+        "AdvisorResponse",
+        "CourseResponse",
+        "SemesterResponse",
+        "AcademicRecordResponse",
+        "SemesterPerformanceDto",
+        "WeakCourseDto",
+        "StudentPerformanceResponse",
+        "LearningActivityResponse",
+        "PredictionResponse",
+        "LearningGoalResponse",
+        "LearningPathResponse",
+        "StudentLearningPathsResponse",
+        "GoalStatusUpdateResponse",
+        "StudentDashboardResponse",
+        "HighRiskStudentSummary",
+        "CohortSemesterTrend",
+        "AdvisorDashboardResponse",
+        "AiHealthResponse",
+        "ModelVersionResponse",
+        "AdminDashboardResponse",
+        "AuditLogResponse"
+      ]
+    },
+    {
+      "id": "frontend/src/types/health.ts",
+      "group": "frontend",
+      "lines": 8,
+      "exports": [
+        "HealthStatus",
+        "ServiceHealth"
+      ]
+    },
+    {
+      "id": "frontend/src/ui/Button.tsx",
+      "group": "frontend",
+      "lines": 41,
+      "exports": [
+        "ButtonProps",
+        "Button"
+      ]
+    },
+    {
+      "id": "frontend/src/ui/Input.tsx",
+      "group": "frontend",
+      "lines": 52,
+      "exports": [
+        "InputProps",
+        "Input",
+        "SelectProps",
+        "Select"
+      ]
+    },
+    {
+      "id": "frontend/src/ui/Primitives.tsx",
+      "group": "frontend",
+      "lines": 277,
+      "exports": [
+        "Card",
+        "Badge",
+        "RiskBadge",
+        "PriorityBadge",
+        "StatusBadge",
+        "StatCard",
+        "ErrorAlert",
+        "SuccessAlert",
+        "LoadingState",
+        "EmptyState",
+        "SimpleBarChart",
+        "Modal",
+        "formatNumber",
+        "formatDateTime"
+      ]
+    },
+    {
+      "id": "frontend/src/utils/env.ts",
+      "group": "frontend",
+      "lines": 7,
+      "exports": [
+        "getEnv"
+      ]
+    },
+    {
+      "id": "frontend/src/vite-env.d.ts",
+      "group": "frontend",
+      "lines": 2,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/AcademicRecord.java",
+      "group": "backend",
+      "lines": 68,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/AcademicRecordController.java",
+      "group": "backend",
+      "lines": 64,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/AcademicRecordRepository.java",
+      "group": "backend",
+      "lines": 45,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/AcademicRecordService.java",
+      "group": "backend",
+      "lines": 156,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/Course.java",
+      "group": "backend",
+      "lines": 54,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/CourseController.java",
+      "group": "backend",
+      "lines": 84,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/CourseRepository.java",
+      "group": "backend",
+      "lines": 21,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/AcademicRecordRequest.java",
+      "group": "backend",
+      "lines": 36,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/AcademicRecordResponse.java",
+      "group": "backend",
+      "lines": 49,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/CourseRequest.java",
+      "group": "backend",
+      "lines": 26,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/CourseResponse.java",
+      "group": "backend",
+      "lines": 24,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/SemesterPerformanceDto.java",
+      "group": "backend",
+      "lines": 19,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/SemesterRequest.java",
+      "group": "backend",
+      "lines": 23,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/SemesterResponse.java",
+      "group": "backend",
+      "lines": 21,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/StudentPerformanceResponse.java",
+      "group": "backend",
+      "lines": 22,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/dto/WeakCourseDto.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/Semester.java",
+      "group": "backend",
+      "lines": 45,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/SemesterController.java",
+      "group": "backend",
+      "lines": 101,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/SemesterRepository.java",
+      "group": "backend",
+      "lines": 11,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/academic/StudentPerformanceService.java",
+      "group": "backend",
+      "lines": 137,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/Advisor.java",
+      "group": "backend",
+      "lines": 60,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/AdvisorController.java",
+      "group": "backend",
+      "lines": 103,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/AdvisorRepository.java",
+      "group": "backend",
+      "lines": 24,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/AdvisorService.java",
+      "group": "backend",
+      "lines": 193,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/AdvisorStudent.java",
+      "group": "backend",
+      "lines": 49,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/AdvisorStudentRepository.java",
+      "group": "backend",
+      "lines": 16,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/dto/AdvisorAssignmentResponse.java",
+      "group": "backend",
+      "lines": 36,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/dto/AdvisorResponse.java",
+      "group": "backend",
+      "lines": 38,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/dto/AssignStudentRequest.java",
+      "group": "backend",
+      "lines": 14,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/dto/CreateAdvisorRequest.java",
+      "group": "backend",
+      "lines": 28,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/advisor/dto/UpdateAdvisorRequest.java",
+      "group": "backend",
+      "lines": 17,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/AiProxyController.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/AiServiceClient.java",
+      "group": "backend",
+      "lines": 268,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiClassifyResult.java",
+      "group": "backend",
+      "lines": 14,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiClusterResult.java",
+      "group": "backend",
+      "lines": 13,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiFeaturesDto.java",
+      "group": "backend",
+      "lines": 33,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiHealthResponse.java",
+      "group": "backend",
+      "lines": 13,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiModelInfoResponse.java",
+      "group": "backend",
+      "lines": 13,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiPredictResult.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiRecommendRequest.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/dto/AiRecommendResult.java",
+      "group": "backend",
+      "lines": 36,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelStage.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersion.java",
+      "group": "backend",
+      "lines": 49,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersionController.java",
+      "group": "backend",
+      "lines": 47,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersionRepository.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersionRequest.java",
+      "group": "backend",
+      "lines": 22,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersionResponse.java",
+      "group": "backend",
+      "lines": 29,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/ai/ModelVersionService.java",
+      "group": "backend",
+      "lines": 78,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/AlpsApplication.java",
+      "group": "backend",
+      "lines": 12,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/audit/AuditLog.java",
+      "group": "backend",
+      "lines": 55,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/audit/AuditLogController.java",
+      "group": "backend",
+      "lines": 39,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/audit/AuditLogRepository.java",
+      "group": "backend",
+      "lines": 25,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/audit/AuditLogResponse.java",
+      "group": "backend",
+      "lines": 33,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/audit/AuditService.java",
+      "group": "backend",
+      "lines": 82,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/auth/AuthController.java",
+      "group": "backend",
+      "lines": 44,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/auth/AuthService.java",
+      "group": "backend",
+      "lines": 120,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/auth/dto/LoginRequest.java",
+      "group": "backend",
+      "lines": 26,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/auth/dto/LoginResponse.java",
+      "group": "backend",
+      "lines": 11,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/auth/dto/UserProfileResponse.java",
+      "group": "backend",
+      "lines": 17,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/ApiError.java",
+      "group": "backend",
+      "lines": 25,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/AccountInactiveException.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/AiServiceUnavailableException.java",
+      "group": "backend",
+      "lines": 13,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/BusinessValidationException.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/DuplicateResourceException.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/ForbiddenAccessException.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/exception/ResourceNotFoundException.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/GlobalExceptionHandler.java",
+      "group": "backend",
+      "lines": 127,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/PageResponse.java",
+      "group": "backend",
+      "lines": 26,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/common/RequestLoggingFilter.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/config/BootstrapAdminInitializer.java",
+      "group": "backend",
+      "lines": 70,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/config/CorsConfig.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/config/OpenApiConfig.java",
+      "group": "backend",
+      "lines": 34,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/config/RestClientConfig.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/dashboard/DashboardController.java",
+      "group": "backend",
+      "lines": 49,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/dashboard/DashboardService.java",
+      "group": "backend",
+      "lines": 290,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/dashboard/dto/AdminDashboardResponse.java",
+      "group": "backend",
+      "lines": 23,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/dashboard/dto/AdvisorDashboardResponse.java",
+      "group": "backend",
+      "lines": 39,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/dashboard/dto/StudentDashboardResponse.java",
+      "group": "backend",
+      "lines": 30,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/health/HealthController.java",
+      "group": "backend",
+      "lines": 16,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/CreateLearningGoalRequest.java",
+      "group": "backend",
+      "lines": 22,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/CreateLearningPathRequest.java",
+      "group": "backend",
+      "lines": 27,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/GoalStatusUpdateResponse.java",
+      "group": "backend",
+      "lines": 10,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/LearningGoalResponse.java",
+      "group": "backend",
+      "lines": 41,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/LearningPathResponse.java",
+      "group": "backend",
+      "lines": 48,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/StudentLearningPathsResponse.java",
+      "group": "backend",
+      "lines": 11,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/UpdateGoalStatusRequest.java",
+      "group": "backend",
+      "lines": 12,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/UpdateLearningPathRequest.java",
+      "group": "backend",
+      "lines": 23,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/dto/UpdatePathStatusRequest.java",
+      "group": "backend",
+      "lines": 12,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/GoalStatus.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningGoal.java",
+      "group": "backend",
+      "lines": 75,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningGoalRepository.java",
+      "group": "backend",
+      "lines": 19,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningPath.java",
+      "group": "backend",
+      "lines": 105,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningPathController.java",
+      "group": "backend",
+      "lines": 77,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningPathRepository.java",
+      "group": "backend",
+      "lines": 29,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningPathService.java",
+      "group": "backend",
+      "lines": 333,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/LearningPathSource.java",
+      "group": "backend",
+      "lines": 8,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/PathStatus.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/learningpath/PriorityLevel.java",
+      "group": "backend",
+      "lines": 20,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/dto/LearningActivityRequest.java",
+      "group": "backend",
+      "lines": 23,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/dto/LearningActivityResponse.java",
+      "group": "backend",
+      "lines": 35,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/LearningActivity.java",
+      "group": "backend",
+      "lines": 60,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/LearningActivityController.java",
+      "group": "backend",
+      "lines": 61,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/LearningActivityRepository.java",
+      "group": "backend",
+      "lines": 32,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/lms/LearningActivityService.java",
+      "group": "backend",
+      "lines": 122,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/dto/PredictionRequest.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/dto/PredictionResponse.java",
+      "group": "backend",
+      "lines": 48,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/Prediction.java",
+      "group": "backend",
+      "lines": 71,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/PredictionController.java",
+      "group": "backend",
+      "lines": 39,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/PredictionRepository.java",
+      "group": "backend",
+      "lines": 16,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/PredictionService.java",
+      "group": "backend",
+      "lines": 184,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/PredictionType.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/RiskLevel.java",
+      "group": "backend",
+      "lines": 20,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/prediction/StudentFeatureAggregator.java",
+      "group": "backend",
+      "lines": 71,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/AccessControlService.java",
+      "group": "backend",
+      "lines": 159,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/CustomUserDetails.java",
+      "group": "backend",
+      "lines": 82,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/JwtAuthenticationFilter.java",
+      "group": "backend",
+      "lines": 68,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/JwtClaims.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/JwtProperties.java",
+      "group": "backend",
+      "lines": 17,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/JwtService.java",
+      "group": "backend",
+      "lines": 149,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/RevokedToken.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/RevokedTokenRepository.java",
+      "group": "backend",
+      "lines": 11,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/SecurityConfig.java",
+      "group": "backend",
+      "lines": 76,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/TokenRevocationService.java",
+      "group": "backend",
+      "lines": 34,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/security/UserDetailsServiceImpl.java",
+      "group": "backend",
+      "lines": 36,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/dto/CreateStudentRequest.java",
+      "group": "backend",
+      "lines": 37,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/dto/StudentResponse.java",
+      "group": "backend",
+      "lines": 42,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/dto/UpdateStudentProfileRequest.java",
+      "group": "backend",
+      "lines": 15,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/dto/UpdateStudentRequest.java",
+      "group": "backend",
+      "lines": 25,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/Student.java",
+      "group": "backend",
+      "lines": 68,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/StudentController.java",
+      "group": "backend",
+      "lines": 114,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/StudentRepository.java",
+      "group": "backend",
+      "lines": 75,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/student/StudentService.java",
+      "group": "backend",
+      "lines": 143,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/dto/CreateUserRequest.java",
+      "group": "backend",
+      "lines": 24,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/dto/UpdateUserRequest.java",
+      "group": "backend",
+      "lines": 19,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/dto/UpdateUserStatusRequest.java",
+      "group": "backend",
+      "lines": 12,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/dto/UserResponse.java",
+      "group": "backend",
+      "lines": 30,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/Role.java",
+      "group": "backend",
+      "lines": 38,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/RoleName.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/RoleRepository.java",
+      "group": "backend",
+      "lines": 10,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/User.java",
+      "group": "backend",
+      "lines": 65,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/UserController.java",
+      "group": "backend",
+      "lines": 63,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/UserRepository.java",
+      "group": "backend",
+      "lines": 32,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/UserService.java",
+      "group": "backend",
+      "lines": 111,
+      "exports": []
+    },
+    {
+      "id": "backend/src/main/java/com/alps/user/UserStatus.java",
+      "group": "backend",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "ai-service/app/core/config.py",
+      "group": "ai-service",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "ai-service/app/main.py",
+      "group": "ai-service",
+      "lines": 38,
+      "exports": []
+    },
+    {
+      "id": "ai-service/app/models/__init__.py",
+      "group": "ai-service",
+      "lines": 3,
+      "exports": []
+    },
+    {
+      "id": "ai-service/app/schemas/prediction.py",
+      "group": "ai-service",
+      "lines": 53,
+      "exports": []
+    },
+    {
+      "id": "ai-service/app/services/ModelRegistry.py",
+      "group": "ai-service",
+      "lines": 14,
+      "exports": []
+    },
+    {
+      "id": "rag-service/app/core/config.py",
+      "group": "rag-service",
+      "lines": 9,
+      "exports": []
+    },
+    {
+      "id": "rag-service/app/main.py",
+      "group": "rag-service",
+      "lines": 33,
+      "exports": []
+    },
+    {
+      "id": "rag-service/app/schemas/document.py",
+      "group": "rag-service",
+      "lines": 39,
+      "exports": []
+    },
+    {
+      "id": "rag-service/app/services/VectorStore.py",
+      "group": "rag-service",
+      "lines": 14,
+      "exports": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "frontend/src/App.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/App.tsx",
+      "to": "frontend/src/routes",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/components/ProtectedRoute.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/components/ProtectedRoute.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/components/ProtectedRoute.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/components/StatusCard.tsx",
+      "to": "frontend/src/types/health",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/context/AuthContext.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/context/AuthContext.tsx",
+      "to": "frontend/src/services/apiClient",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/context/AuthContext.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/hooks/useSystemHealth.ts",
+      "to": "frontend/src/services/healthService",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/hooks/useSystemHealth.ts",
+      "to": "frontend/src/services/healthService",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/layouts/DashboardLayout.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/layouts/DashboardLayout.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/layouts/DashboardLayout.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/main.tsx",
+      "to": "frontend/src/App",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminAcademicsPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminModelsPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/AdminUsersPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/Dashboard.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/Dashboard.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/Dashboard.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/Dashboard.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/admin/Dashboard.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/AdvisorStudentsPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/Dashboard.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/Dashboard.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/Dashboard.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/Dashboard.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/advisor/Dashboard.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/auth/LoginPage.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/auth/LoginPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/auth/LoginPage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/auth/LoginPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/auth/RegisterPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/NotFoundPage.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/NotFoundPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/Dashboard.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/Dashboard.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/Dashboard.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/Dashboard.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/Dashboard.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentLearningPathsPage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentPerformancePage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/layouts/DashboardLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/services/alpsApi",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/ui/Button",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/ui/Input",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/student/StudentProfilePage.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/system/HealthCheckPage.tsx",
+      "to": "frontend/src/components/StatusCard",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/system/HealthCheckPage.tsx",
+      "to": "frontend/src/hooks/useSystemHealth",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/system/HealthCheckPage.tsx",
+      "to": "frontend/src/layouts/MainLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/SystemCheckPage.tsx",
+      "to": "frontend/src/components/StatusCard",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/SystemCheckPage.tsx",
+      "to": "frontend/src/hooks/useSystemHealth",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/pages/SystemCheckPage.tsx",
+      "to": "frontend/src/layouts/MainLayout",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/components/ProtectedRoute",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/context/AuthContext",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/admin/AdminAcademicsPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/admin/AdminModelsPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/admin/AdminUsersPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/admin/Dashboard",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/advisor/AdvisorStudentDetailPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/advisor/AdvisorStudentsPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/advisor/Dashboard",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/auth/LoginPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/auth/RegisterPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/NotFoundPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/student/Dashboard",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/student/StudentLearningPathsPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/student/StudentPerformancePage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/student/StudentProfilePage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/pages/system/HealthCheckPage",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/routes/index.tsx",
+      "to": "frontend/src/ui/Primitives",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/alpsApi.ts",
+      "to": "frontend/src/services/apiClient",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/alpsApi.ts",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/apiClient.ts",
+      "to": "frontend/src/utils/env",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/healthService.ts",
+      "to": "frontend/src/types/health",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/healthService.ts",
+      "to": "frontend/src/utils/env",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/services/healthService.ts",
+      "to": "frontend/src/services/apiClient",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    },
+    {
+      "from": "frontend/src/ui/Primitives.tsx",
+      "to": "frontend/src/types/api",
+      "relation": "IMPORTS",
+      "confidence": "EXTRACTED"
+    }
+  ]
+}

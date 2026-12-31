@@ -1,0 +1,215 @@
+# ALPS Knowledge Graph Report (Graphify-compatible)
+
+- **Indexed source files**: 190
+- **Internal dependency edges**: 116
+
+## Top Hub Modules (Most Imported)
+- `frontend/src/types/api` (16 dependents)
+- `frontend/src/ui/Primitives` (14 dependents)
+- `frontend/src/ui/Button` (14 dependents)
+- `frontend/src/services/alpsApi` (12 dependents)
+- `frontend/src/layouts/DashboardLayout` (11 dependents)
+- `frontend/src/context/AuthContext` (9 dependents)
+- `frontend/src/ui/Input` (7 dependents)
+- `frontend/src/services/apiClient` (3 dependents)
+- `frontend/src/types/health` (2 dependents)
+- `frontend/src/services/healthService` (2 dependents)
+
+## Community: frontend (37 files)
+- `frontend/src/App.tsx` (11 lines) — exports: App
+- `frontend/src/components/ProtectedRoute.tsx` (34 lines) — exports: ProtectedRoute
+- `frontend/src/components/StatusCard.tsx` (29 lines) — exports: StatusCard
+- `frontend/src/context/AuthContext.tsx` (86 lines) — exports: getHomePathForRole, AuthProvider, useAuth
+- `frontend/src/hooks/useSystemHealth.ts` (30 lines) — exports: useSystemHealth
+- `frontend/src/layouts/AuthLayout.tsx` (5 lines) — exports: AuthLayout
+- `frontend/src/layouts/DashboardLayout.tsx` (177 lines) — exports: DashboardLayoutProps, DashboardLayout
+- `frontend/src/layouts/MainLayout.tsx` (23 lines) — exports: MainLayout
+- `frontend/src/main.tsx` (14 lines)
+- `frontend/src/pages/admin/AdminAcademicsPage.tsx` (512 lines) — exports: AdminAcademicsPage
+- `frontend/src/pages/admin/AdminModelsPage.tsx` (189 lines) — exports: AdminModelsPage
+- `frontend/src/pages/admin/AdminUsersPage.tsx` (199 lines) — exports: AdminUsersPage
+- `frontend/src/pages/admin/Dashboard.tsx` (154 lines) — exports: AdminDashboard
+- `frontend/src/pages/advisor/AdvisorStudentDetailPage.tsx` (288 lines) — exports: AdvisorStudentDetailPage
+- `frontend/src/pages/advisor/AdvisorStudentsPage.tsx` (112 lines) — exports: AdvisorStudentsPage
+- `frontend/src/pages/advisor/Dashboard.tsx` (143 lines) — exports: AdvisorDashboard
+- `frontend/src/pages/auth/LoginPage.tsx` (89 lines) — exports: LoginPage
+- `frontend/src/pages/auth/RegisterPage.tsx` (26 lines) — exports: RegisterPage
+- `frontend/src/pages/NotFoundPage.tsx` (24 lines) — exports: NotFoundPage
+- `frontend/src/pages/student/Dashboard.tsx` (319 lines) — exports: StudentDashboard
+- `frontend/src/pages/student/StudentLearningPathsPage.tsx` (160 lines) — exports: StudentLearningPathsPage
+- `frontend/src/pages/student/StudentPerformancePage.tsx` (115 lines) — exports: StudentPerformancePage
+- `frontend/src/pages/student/StudentProfilePage.tsx` (147 lines) — exports: StudentProfilePage
+- `frontend/src/pages/system/HealthCheckPage.tsx` (38 lines) — exports: HealthCheckPage
+- `frontend/src/pages/SystemCheckPage.tsx` (39 lines) — exports: SystemCheckPage
+- `frontend/src/routes/index.tsx` (139 lines) — exports: AppRoutes
+- `frontend/src/services/alpsApi.ts` (333 lines) — exports: alpsApi
+- `frontend/src/services/apiClient.ts` (75 lines) — exports: AUTH_TOKEN_KEY, getStoredToken, setStoredToken, apiClient, getApiErrorMessage
+- `frontend/src/services/healthService.ts` (46 lines)
+- `frontend/src/test/setup.ts` (8 lines)
+- `frontend/src/types/api.ts` (320 lines) — exports: RoleName, UserStatus, RiskLevel, PriorityLevel, PathStatus, GoalStatus
+- `frontend/src/types/health.ts` (8 lines) — exports: HealthStatus, ServiceHealth
+- `frontend/src/ui/Button.tsx` (41 lines) — exports: ButtonProps, Button
+- `frontend/src/ui/Input.tsx` (52 lines) — exports: InputProps, Input, SelectProps, Select
+- `frontend/src/ui/Primitives.tsx` (277 lines) — exports: Card, Badge, RiskBadge, PriorityBadge, StatusBadge, StatCard
+- `frontend/src/utils/env.ts` (7 lines) — exports: getEnv
+- `frontend/src/vite-env.d.ts` (2 lines)
+
+## Community: backend (144 files)
+- `backend/src/main/java/com/alps/academic/AcademicRecord.java` (68 lines)
+- `backend/src/main/java/com/alps/academic/AcademicRecordController.java` (64 lines)
+- `backend/src/main/java/com/alps/academic/AcademicRecordRepository.java` (45 lines)
+- `backend/src/main/java/com/alps/academic/AcademicRecordService.java` (156 lines)
+- `backend/src/main/java/com/alps/academic/Course.java` (54 lines)
+- `backend/src/main/java/com/alps/academic/CourseController.java` (84 lines)
+- `backend/src/main/java/com/alps/academic/CourseRepository.java` (21 lines)
+- `backend/src/main/java/com/alps/academic/dto/AcademicRecordRequest.java` (36 lines)
+- `backend/src/main/java/com/alps/academic/dto/AcademicRecordResponse.java` (49 lines)
+- `backend/src/main/java/com/alps/academic/dto/CourseRequest.java` (26 lines)
+- `backend/src/main/java/com/alps/academic/dto/CourseResponse.java` (24 lines)
+- `backend/src/main/java/com/alps/academic/dto/SemesterPerformanceDto.java` (19 lines)
+- `backend/src/main/java/com/alps/academic/dto/SemesterRequest.java` (23 lines)
+- `backend/src/main/java/com/alps/academic/dto/SemesterResponse.java` (21 lines)
+- `backend/src/main/java/com/alps/academic/dto/StudentPerformanceResponse.java` (22 lines)
+- `backend/src/main/java/com/alps/academic/dto/WeakCourseDto.java` (15 lines)
+- `backend/src/main/java/com/alps/academic/Semester.java` (45 lines)
+- `backend/src/main/java/com/alps/academic/SemesterController.java` (101 lines)
+- `backend/src/main/java/com/alps/academic/SemesterRepository.java` (11 lines)
+- `backend/src/main/java/com/alps/academic/StudentPerformanceService.java` (137 lines)
+- `backend/src/main/java/com/alps/advisor/Advisor.java` (60 lines)
+- `backend/src/main/java/com/alps/advisor/AdvisorController.java` (103 lines)
+- `backend/src/main/java/com/alps/advisor/AdvisorRepository.java` (24 lines)
+- `backend/src/main/java/com/alps/advisor/AdvisorService.java` (193 lines)
+- `backend/src/main/java/com/alps/advisor/AdvisorStudent.java` (49 lines)
+- `backend/src/main/java/com/alps/advisor/AdvisorStudentRepository.java` (16 lines)
+- `backend/src/main/java/com/alps/advisor/dto/AdvisorAssignmentResponse.java` (36 lines)
+- `backend/src/main/java/com/alps/advisor/dto/AdvisorResponse.java` (38 lines)
+- `backend/src/main/java/com/alps/advisor/dto/AssignStudentRequest.java` (14 lines)
+- `backend/src/main/java/com/alps/advisor/dto/CreateAdvisorRequest.java` (28 lines)
+- `backend/src/main/java/com/alps/advisor/dto/UpdateAdvisorRequest.java` (17 lines)
+- `backend/src/main/java/com/alps/ai/AiProxyController.java` (37 lines)
+- `backend/src/main/java/com/alps/ai/AiServiceClient.java` (268 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiClassifyResult.java` (14 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiClusterResult.java` (13 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiFeaturesDto.java` (33 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiHealthResponse.java` (13 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiModelInfoResponse.java` (13 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiPredictResult.java` (15 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiRecommendRequest.java` (15 lines)
+- `backend/src/main/java/com/alps/ai/dto/AiRecommendResult.java` (36 lines)
+- `backend/src/main/java/com/alps/ai/ModelStage.java` (9 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersion.java` (49 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersionController.java` (47 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersionRepository.java` (15 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersionRequest.java` (22 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersionResponse.java` (29 lines)
+- `backend/src/main/java/com/alps/ai/ModelVersionService.java` (78 lines)
+- `backend/src/main/java/com/alps/AlpsApplication.java` (12 lines)
+- `backend/src/main/java/com/alps/audit/AuditLog.java` (55 lines)
+- `backend/src/main/java/com/alps/audit/AuditLogController.java` (39 lines)
+- `backend/src/main/java/com/alps/audit/AuditLogRepository.java` (25 lines)
+- `backend/src/main/java/com/alps/audit/AuditLogResponse.java` (33 lines)
+- `backend/src/main/java/com/alps/audit/AuditService.java` (82 lines)
+- `backend/src/main/java/com/alps/auth/AuthController.java` (44 lines)
+- `backend/src/main/java/com/alps/auth/AuthService.java` (120 lines)
+- `backend/src/main/java/com/alps/auth/dto/LoginRequest.java` (26 lines)
+- `backend/src/main/java/com/alps/auth/dto/LoginResponse.java` (11 lines)
+- `backend/src/main/java/com/alps/auth/dto/UserProfileResponse.java` (17 lines)
+- `backend/src/main/java/com/alps/common/ApiError.java` (25 lines)
+- `backend/src/main/java/com/alps/common/exception/AccountInactiveException.java` (9 lines)
+- `backend/src/main/java/com/alps/common/exception/AiServiceUnavailableException.java` (13 lines)
+- `backend/src/main/java/com/alps/common/exception/BusinessValidationException.java` (9 lines)
+- `backend/src/main/java/com/alps/common/exception/DuplicateResourceException.java` (9 lines)
+- `backend/src/main/java/com/alps/common/exception/ForbiddenAccessException.java` (9 lines)
+- `backend/src/main/java/com/alps/common/exception/ResourceNotFoundException.java` (9 lines)
+- `backend/src/main/java/com/alps/common/GlobalExceptionHandler.java` (127 lines)
+- `backend/src/main/java/com/alps/common/PageResponse.java` (26 lines)
+- `backend/src/main/java/com/alps/common/RequestLoggingFilter.java` (37 lines)
+- `backend/src/main/java/com/alps/config/BootstrapAdminInitializer.java` (70 lines)
+- `backend/src/main/java/com/alps/config/CorsConfig.java` (37 lines)
+- `backend/src/main/java/com/alps/config/OpenApiConfig.java` (34 lines)
+- `backend/src/main/java/com/alps/config/RestClientConfig.java` (37 lines)
+- `backend/src/main/java/com/alps/dashboard/DashboardController.java` (49 lines)
+- `backend/src/main/java/com/alps/dashboard/DashboardService.java` (290 lines)
+- `backend/src/main/java/com/alps/dashboard/dto/AdminDashboardResponse.java` (23 lines)
+- `backend/src/main/java/com/alps/dashboard/dto/AdvisorDashboardResponse.java` (39 lines)
+- `backend/src/main/java/com/alps/dashboard/dto/StudentDashboardResponse.java` (30 lines)
+- `backend/src/main/java/com/alps/health/HealthController.java` (16 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/CreateLearningGoalRequest.java` (22 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/CreateLearningPathRequest.java` (27 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/GoalStatusUpdateResponse.java` (10 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/LearningGoalResponse.java` (41 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/LearningPathResponse.java` (48 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/StudentLearningPathsResponse.java` (11 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/UpdateGoalStatusRequest.java` (12 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/UpdateLearningPathRequest.java` (23 lines)
+- `backend/src/main/java/com/alps/learningpath/dto/UpdatePathStatusRequest.java` (12 lines)
+- `backend/src/main/java/com/alps/learningpath/GoalStatus.java` (9 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningGoal.java` (75 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningGoalRepository.java` (19 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningPath.java` (105 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningPathController.java` (77 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningPathRepository.java` (29 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningPathService.java` (333 lines)
+- `backend/src/main/java/com/alps/learningpath/LearningPathSource.java` (8 lines)
+- `backend/src/main/java/com/alps/learningpath/PathStatus.java` (9 lines)
+- `backend/src/main/java/com/alps/learningpath/PriorityLevel.java` (20 lines)
+- `backend/src/main/java/com/alps/lms/dto/LearningActivityRequest.java` (23 lines)
+- `backend/src/main/java/com/alps/lms/dto/LearningActivityResponse.java` (35 lines)
+- `backend/src/main/java/com/alps/lms/LearningActivity.java` (60 lines)
+- `backend/src/main/java/com/alps/lms/LearningActivityController.java` (61 lines)
+- `backend/src/main/java/com/alps/lms/LearningActivityRepository.java` (32 lines)
+- `backend/src/main/java/com/alps/lms/LearningActivityService.java` (122 lines)
+- `backend/src/main/java/com/alps/prediction/dto/PredictionRequest.java` (15 lines)
+- `backend/src/main/java/com/alps/prediction/dto/PredictionResponse.java` (48 lines)
+- `backend/src/main/java/com/alps/prediction/Prediction.java` (71 lines)
+- `backend/src/main/java/com/alps/prediction/PredictionController.java` (39 lines)
+- `backend/src/main/java/com/alps/prediction/PredictionRepository.java` (16 lines)
+- `backend/src/main/java/com/alps/prediction/PredictionService.java` (184 lines)
+- `backend/src/main/java/com/alps/prediction/PredictionType.java` (9 lines)
+- `backend/src/main/java/com/alps/prediction/RiskLevel.java` (20 lines)
+- `backend/src/main/java/com/alps/prediction/StudentFeatureAggregator.java` (71 lines)
+- `backend/src/main/java/com/alps/security/AccessControlService.java` (159 lines)
+- `backend/src/main/java/com/alps/security/CustomUserDetails.java` (82 lines)
+- `backend/src/main/java/com/alps/security/JwtAuthenticationFilter.java` (68 lines)
+- `backend/src/main/java/com/alps/security/JwtClaims.java` (15 lines)
+- `backend/src/main/java/com/alps/security/JwtProperties.java` (17 lines)
+- `backend/src/main/java/com/alps/security/JwtService.java` (149 lines)
+- `backend/src/main/java/com/alps/security/RevokedToken.java` (37 lines)
+- `backend/src/main/java/com/alps/security/RevokedTokenRepository.java` (11 lines)
+- `backend/src/main/java/com/alps/security/SecurityConfig.java` (76 lines)
+- `backend/src/main/java/com/alps/security/TokenRevocationService.java` (34 lines)
+- `backend/src/main/java/com/alps/security/UserDetailsServiceImpl.java` (36 lines)
+- `backend/src/main/java/com/alps/student/dto/CreateStudentRequest.java` (37 lines)
+- `backend/src/main/java/com/alps/student/dto/StudentResponse.java` (42 lines)
+- `backend/src/main/java/com/alps/student/dto/UpdateStudentProfileRequest.java` (15 lines)
+- `backend/src/main/java/com/alps/student/dto/UpdateStudentRequest.java` (25 lines)
+- `backend/src/main/java/com/alps/student/Student.java` (68 lines)
+- `backend/src/main/java/com/alps/student/StudentController.java` (114 lines)
+- `backend/src/main/java/com/alps/student/StudentRepository.java` (75 lines)
+- `backend/src/main/java/com/alps/student/StudentService.java` (143 lines)
+- `backend/src/main/java/com/alps/user/dto/CreateUserRequest.java` (24 lines)
+- `backend/src/main/java/com/alps/user/dto/UpdateUserRequest.java` (19 lines)
+- `backend/src/main/java/com/alps/user/dto/UpdateUserStatusRequest.java` (12 lines)
+- `backend/src/main/java/com/alps/user/dto/UserResponse.java` (30 lines)
+- `backend/src/main/java/com/alps/user/Role.java` (38 lines)
+- `backend/src/main/java/com/alps/user/RoleName.java` (9 lines)
+- `backend/src/main/java/com/alps/user/RoleRepository.java` (10 lines)
+- `backend/src/main/java/com/alps/user/User.java` (65 lines)
+- `backend/src/main/java/com/alps/user/UserController.java` (63 lines)
+- `backend/src/main/java/com/alps/user/UserRepository.java` (32 lines)
+- `backend/src/main/java/com/alps/user/UserService.java` (111 lines)
+- `backend/src/main/java/com/alps/user/UserStatus.java` (9 lines)
+
+## Community: ai-service (5 files)
+- `ai-service/app/core/config.py` (9 lines)
+- `ai-service/app/main.py` (38 lines)
+- `ai-service/app/models/__init__.py` (3 lines)
+- `ai-service/app/schemas/prediction.py` (53 lines)
+- `ai-service/app/services/ModelRegistry.py` (14 lines)
+
+## Community: rag-service (4 files)
+- `rag-service/app/core/config.py` (9 lines)
+- `rag-service/app/main.py` (33 lines)
+- `rag-service/app/schemas/document.py` (39 lines)
+- `rag-service/app/services/VectorStore.py` (14 lines)
+
